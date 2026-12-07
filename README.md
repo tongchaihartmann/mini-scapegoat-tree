@@ -50,3 +50,10 @@ iterative and avoids stack growth on degenerate inputs.
   `RangeError`.
 - The tree stores values with the `<` and `>` operators, so it works with any
   values that support those operators (numbers, strings, and so on).
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
